@@ -107,7 +107,7 @@ Games and graphics-heavy programs must be tested on the real PC.
 - [ ] Move anything that fails there (likely Flatpak apps) to `first-boot.sh`
 - [ ] Generate the ISO, then boot and install it in a virtual machine
 - [ ] Run `check.sh` on the installed system
-- [x] Write the steps in [docs/build-iso.md](docs/build-iso.md) (not yet tried)
+- [x] Build script and release workflow, see [docs/build-iso.md](docs/build-iso.md)
 
 Risk: Cubic has open reports of problems with some Ubuntu-based ISOs, and I found nothing
 either way about Kubuntu 26.04. Try an unchanged build early. If it fails, keep using the

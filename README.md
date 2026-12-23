@@ -5,14 +5,39 @@ A Windows-like desktop built on Kubuntu 26.04 LTS. See [PLAN.md](PLAN.md) for th
 
 ![DumoOS desktop in the test environment](docs/images/desktop-test.png)
 
-## Before installing Kubuntu
+## Get the ISO
+
+The release workflow builds a ready-to-install ISO and attaches it to a GitHub release:
+
+1. Open the repository's **Actions** tab and choose **Build ISO**.
+2. Press **Run workflow**, enter a tag such as `v0.1.0`, and confirm.
+3. When it finishes, open **Releases** and follow the instructions on the release.
+
+The ISO is about 6.8 GB, larger than the 2 GiB GitHub allows per file, so the release holds
+numbered parts that you join on your PC. It is for 64-bit Intel and AMD PCs (BIOS or UEFI), not
+ARM PCs or Apple Silicon Macs. Apps are included, so installing needs no internet.
+
+To build it on a Linux machine instead:
+
+```bash
+sudo ./scripts/build-iso.sh kubuntu-26.04.1-desktop-amd64.iso DumoOS-26.04-amd64.iso
+```
+
+A public release shares a modified Ubuntu. The installer is renamed, but Kubuntu and Ubuntu logos
+and names remain in places, and
+[Ubuntu's IP policy](https://ubuntu.com/legal/intellectual-property-policy) asks for those to be
+removed from modified versions that are shared.
+
+## Before installing
 
 Two protections can only be chosen outside this script:
 
-- **Encrypt the disk** in the Kubuntu installer. Without it, anyone holding the PC can read your files.
+- **Encrypt the disk** in the installer. Without it, anyone holding the PC can read your files.
 - **Turn on Secure Boot** in the PC's firmware settings.
 
-## Install
+## Install on top of Kubuntu
+
+Instead of the ISO, you can add DumoOS to an existing Kubuntu.
 
 Try it in a virtual machine first. On a fresh Kubuntu 26.04 install:
 

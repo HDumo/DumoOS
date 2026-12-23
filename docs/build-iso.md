@@ -1,35 +1,18 @@
-# Build the DumoOS ISO with Cubic
+# Build the DumoOS ISO
 
-These steps have **not been tried yet**. Correct this file as you go.
+[scripts/build-iso.sh](../scripts/build-iso.sh) remasters the official Kubuntu 26.04.1 ISO. It
+replaces the Cubic steps in the first plan, so a build needs no clicking and can run in GitHub
+Actions ([build-iso.yml](../.github/workflows/build-iso.yml)).
 
-You need an Ubuntu or Kubuntu system (a virtual machine works), the Kubuntu 26.04 ISO and
-about 30 GB of free space.
+You need Ubuntu 24.04 or later, about 35 GB free, internet, `xorriso` and `squashfs-tools`.
 
-1. Install Cubic, following <https://github.com/PJ-Singh-001/Cubic>.
-2. Start Cubic, choose an empty project folder and select the Kubuntu 26.04 ISO.
-3. Early check: on your first try, change nothing, generate the ISO and confirm it boots in a
-   virtual machine.
-4. In Cubic's terminal, get this repository and run the installer:
+```bash
+sudo ./scripts/build-iso.sh kubuntu-26.04.1-desktop-amd64.iso DumoOS-26.04-amd64.iso
+```
 
-   ```bash
-   apt-get update && apt-get install -y git
-   ```
+It unpacks the Kubuntu system, runs `install.sh` inside it, adds the Flatpak apps, sets the
+installer's name and password rule, and writes a new ISO that keeps the original BIOS, UEFI and
+Secure Boot setup.
 
-   ```bash
-   git clone https://github.com/HDumo/DumoOS.git /opt/dumoos
-   ```
-
-   ```bash
-   /opt/dumoos/scripts/install.sh
-   ```
-
-   It should end with "image build: Flatpak apps and drivers will be installed on first boot".
-
-5. Run `/opt/dumoos/tests/check.sh`. Apps show `WAIT`, and nothing should show `FAIL`.
-6. Generate the ISO, then install it in a virtual machine.
-7. Stay online after the first login. Apps and drivers download in the background. Follow
-   progress with:
-
-   ```bash
-   journalctl -fu dumoos-first-boot
-   ```
+The image is not fully upgraded during the build. Security updates arrive after installation,
+through automatic updates.
