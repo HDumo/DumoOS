@@ -1,0 +1,11 @@
+# A timer, so the download never delays the login screen.
+[Unit]
+Description=Finish the DumoOS setup after boot
+
+[Timer]
+OnBootSec=30s
+# Retry while the service keeps failing, for example with no network yet.
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

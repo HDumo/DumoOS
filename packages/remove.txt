@@ -1,0 +1,2 @@
+# Ubuntu packages to remove. One per line.
+# Empty until the Phase 0 program list says what you do not want.

@@ -54,30 +54,31 @@ whether to give it up, keep a second Windows PC, or run Windows in a virtual mac
 ```text
 scripts/
   install.sh        runs everything below, safe to run twice
-  10-packages.sh    add and remove packages
-  20-apps.sh        Flatpak and Flathub, Bottles, ONLYOFFICE, Steam
+  10-packages.sh    add and remove packages, including Steam
+  20-apps.sh        open Windows programs with Bottles
   30-desktop.sh     look and behaviour defaults
-  first-boot.sh     steps that cannot run while building the ISO
+  first-boot.sh     Flatpak apps (Bottles, ONLYOFFICE) and drivers
+packages/           lists of what to install and remove
 config/             Plasma settings applied to new users
 tests/check.sh      reports whether each item installed correctly
 ```
 
-- [ ] Write the scripts and `check.sh`
+- [x] Write the scripts and `check.sh`
 - [ ] Decide what to remove and add, based on the Phase 0 list
-- [ ] Include drivers and media codecs
+- [x] Include drivers and media codecs
 - [ ] Run on a fresh Kubuntu virtual machine
 
 **Done when:** one command on a fresh install gives a working DumoOS and `check.sh` passes.
 
 ## Phase 3: Make it feel like Windows (Claude writes, you judge)
 
-- [ ] Taskbar with a centred or left Start button (your choice), pinned apps, clock and tray
+- [x] Taskbar with a centred or left Start button (your choice), pinned apps, clock and tray
 - [ ] Start menu layout
 - [ ] Shortcuts: Win+E, Win+D, Win+L, Win+V, Win+Shift+S, Ctrl+Shift+Esc, Alt+Tab
 - [ ] Window snapping and title bar buttons
 - [ ] File manager (Dolphin): double-click to open, familiar folders and drive list
-- [ ] Theme, icons, fonts and DumoOS wallpaper (our own or openly licensed, not Microsoft's)
-- [ ] `.exe` and `.msi` files open in Bottles on double-click
+- [x] Theme, icons, fonts and DumoOS wallpaper (our own or openly licensed, not Microsoft's)
+- [x] `.exe` and `.msi` files open in Bottles on double-click
 
 **Done when:** you can do your usual daily tasks without looking up how.
 
@@ -98,7 +99,7 @@ Games and graphics-heavy programs must be tested on the real PC.
 - [ ] Move anything that fails there (likely Flatpak apps) to `first-boot.sh`
 - [ ] Generate the ISO, then boot and install it in a virtual machine
 - [ ] Run `check.sh` on the installed system
-- [ ] Record the steps in `docs/build-iso.md`
+- [x] Write the steps in [docs/build-iso.md](docs/build-iso.md) (not yet tried)
 
 Risk: Cubic has open reports of problems with some Ubuntu-based ISOs, and I found nothing
 either way about Kubuntu 26.04. Try an unchanged build early. If it fails, keep using the
@@ -146,7 +147,8 @@ This cannot be undone without the disk image from Phase 6.
 2. Your PC model and graphics card
 3. Whether the look should follow Windows 10 or Windows 11
 
-The scripts for Phases 2 and 3 can start with defaults before these answers arrive.
+The first version of the scripts is written with defaults (Windows 11 style). See the [README](README.md)
+for what has and has not been tested.
 
 ## Sources
 

@@ -1,0 +1,11 @@
+[Unit]
+Description=Finish the DumoOS setup (apps and drivers)
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/dumoos/first-boot.done
+# Do not download into the live USB session.
+ConditionKernelCommandLine=!boot=casper
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/dumoos/first-boot.sh

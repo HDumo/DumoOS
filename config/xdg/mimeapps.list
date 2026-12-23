@@ -1,0 +1,8 @@
+# Plasma may report a Windows program as any of these types.
+[Default Applications]
+application/x-ms-dos-executable=com.usebottles.bottles.desktop
+application/x-msdownload=com.usebottles.bottles.desktop
+application/vnd.microsoft.portable-executable=com.usebottles.bottles.desktop
+application/x-dosexec=com.usebottles.bottles.desktop
+application/x-msi=com.usebottles.bottles.desktop
+application/x-ms-shortcut=com.usebottles.bottles.desktop

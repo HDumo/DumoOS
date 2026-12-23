@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.dumoos.desktop",
+        "Name": "DumoOS",
+        "Description": "Windows-like desktop for DumoOS"
+    },
+    "X-Plasma-APIVersion": "2"
+}

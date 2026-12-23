@@ -1,0 +1,3 @@
+# Apps installed from Flathub. One application ID per line.
+com.usebottles.bottles          # runs Windows programs
+org.onlyoffice.desktopeditors   # Word, Excel and PowerPoint files

@@ -1,0 +1,27 @@
+# Ubuntu packages to install. One per line.
+
+# Flatpak, and Flatpak support in the Discover app store
+flatpak
+plasma-discover-backend-flatpak
+kde-config-flatpak
+
+# Audio and video codecs
+libavcodec-extra
+gstreamer1.0-libav
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+
+# Fonts with the same sizes as Arial, Times New Roman, Calibri and Cambria
+fonts-liberation
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+
+# Hardware drivers
+ubuntu-drivers-common
+
+# Everyday tools: system snapshots, screenshots, task manager, archives, disks
+timeshift
+kde-spectacle
+plasma-systemmonitor
+7zip
+partitionmanager
