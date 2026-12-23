@@ -1,0 +1,62 @@
+# Builds the DumoOS ISO and publishes it as a release. Runs only when you start
+# it: Actions tab > Build ISO > Run workflow.
+name: Build ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      TAG: ${{ inputs.tag }}
+      BASE: kubuntu-26.04.1-desktop-amd64.iso
+      BASE_SHA256: 831e4d4bb85098339ba43d3502cd6619b27e76daf37246a084cd68a6413090b8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+          sudo docker image prune -af
+          df -h /
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools
+
+      - name: Download Kubuntu
+        run: |
+          curl -fL -o "$BASE" "https://cdimage.ubuntu.com/kubuntu/releases/26.04/release/$BASE"
+          echo "$BASE_SHA256 *$BASE" | sha256sum -c
+
+      - name: Build
+        run: |
+          mkdir out
+          sudo scripts/build-iso.sh "$BASE" "out/DumoOS-26.04-amd64.iso" "$PWD/work"
+          rm "$BASE"
+
+      - name: Split into parts GitHub accepts (under 2 GiB each)
+        working-directory: out
+        run: |
+          sudo chown "$USER" .
+          sha256sum DumoOS-26.04-amd64.iso > SHA256SUMS
+          split -b 1900m -d DumoOS-26.04-amd64.iso DumoOS-26.04-amd64.iso.part
+          rm -f DumoOS-26.04-amd64.iso
+          sha256sum DumoOS-26.04-amd64.iso.part* >> SHA256SUMS
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" out/* --target "$GITHUB_SHA" --prerelease \
+            --title "DumoOS $TAG" --notes-file docs/release-notes.md

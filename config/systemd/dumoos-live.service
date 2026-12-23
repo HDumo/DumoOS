@@ -1,0 +1,11 @@
+[Unit]
+Description=Do not lock the screen in the live USB session
+ConditionPathExists=/rofs
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/rm -f /etc/xdg/kscreenlockerrc
+
+[Install]
+WantedBy=multi-user.target

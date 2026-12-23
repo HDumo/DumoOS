@@ -3,8 +3,8 @@ Description=Finish the DumoOS setup (apps and drivers)
 Wants=network-online.target
 After=network-online.target
 ConditionPathExists=!/var/lib/dumoos/first-boot.done
-# Do not download into the live USB session.
-ConditionKernelCommandLine=!boot=casper
+# Do not run in the live USB session, which mounts its image on /rofs.
+ConditionPathExists=!/rofs
 
 [Service]
 Type=oneshot

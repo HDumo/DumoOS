@@ -30,6 +30,11 @@ install -m 644 "$source/pwquality.conf" /etc/security/pwquality.conf.d/dumoos.co
 # Lock the screen when idle and after sleep.
 install -m 644 "$source/kscreenlockerrc" /etc/xdg/kscreenlockerrc
 
+# The live USB session has no password, so the lock screen is removed there
+# (in memory only; installed systems keep it).
+install -m 644 "$repo/config/systemd/dumoos-live.service" /etc/systemd/system/
+systemctl enable dumoos-live.service
+
 # Always ask for a password at sign-in.
 install -d /etc/sddm.conf.d
 printf '[Autologin]\nUser=\nSession=\n' > /etc/sddm.conf.d/zz-dumoos.conf
