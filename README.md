@@ -21,7 +21,6 @@ git clone https://github.com/HDumo/DumoOS.git
 sudo ./DumoOS/scripts/install.sh
 ```
 
-If `main` does not have the scripts yet, add `-b claude/zealous-hamilton-m2h27z` to the clone.
 The install downloads a few GB. Restart afterwards. To restyle the account you already have
 (this replaces its taskbar layout):
 
