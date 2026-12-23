@@ -1,0 +1,9 @@
+# Administrator-only tools: id|name|icon|program to restrict|command
+# The program can only be run by root and members of the sudo group. Use - for
+# a settings page, where the password prompt protects changes instead.
+disks|Disk Management|partitionmanager|/usr/bin/partitionmanager|/usr/bin/partitionmanager
+firewall|Firewall|preferences-security-firewall|-|/usr/bin/systemsettings kcm_firewall
+event-viewer|Event Viewer|utilities-log-viewer|/usr/bin/ksystemlog|/usr/bin/ksystemlog
+system-restore|System Restore|timeshift|/usr/bin/timeshift-gtk|/usr/bin/timeshift-launcher
+drivers|Drivers|hwinfo|/usr/bin/kubuntu-driver-manager|/usr/bin/kubuntu-driver-manager
+software-sources|Software Sources|system-software-update|/usr/bin/software-properties-qt|/usr/bin/software-properties-qt

@@ -20,6 +20,8 @@ install -m 755 "$repo/config/dumoos-apply-look" /usr/local/bin/dumoos-apply-look
 set_key() { kwriteconfig6 --file "/etc/xdg/$1" --group "$2" --key "$3" "$4"; }
 set_key kdeglobals KDE LookAndFeelPackage org.dumoos.desktop
 set_key kdeglobals KDE SingleClick false
+# Right-click menus get a permanent Delete next to Move to Trash.
+set_key kdeglobals KDE ShowDeleteCommand true
 
 # Windows shortcuts. Plasma takes an app's default shortcuts from the desktop
 # file in share/kglobalaccel, so we put edited copies under /usr/local, which

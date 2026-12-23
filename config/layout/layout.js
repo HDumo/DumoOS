@@ -15,7 +15,7 @@ tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
     "applications:org.kde.dolphin.desktop",
     "preferred://browser",
-    "applications:systemsettings.desktop"
+    "applications:dumoos-control-panel.desktop"
 ]);
 // The second spacer (or the only one, for Windows 10) pushes the tray right.
 panel.addWidget("org.kde.plasma.panelspacer");

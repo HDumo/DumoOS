@@ -34,6 +34,36 @@ check "Ctrl+Shift+Esc shortcut" grep -q '^X-KDE-Shortcuts=Ctrl+Shift+Esc' \
 check ".exe files open in Bottles" grep -q 'com.usebottles.bottles' /etc/xdg/mimeapps.list
 check "first-boot timer enabled" test -L /etc/systemd/system/timers.target.wants/dumoos-first-boot.timer
 
+check "Delete in right-click menu" grep -q '^ShowDeleteCommand=true' /etc/xdg/kdeglobals
+check "Control Panel menu" test -f /etc/xdg/menus/applications-merged/dumoos.menu
+check "Control Panel launcher" test -f /usr/local/share/applications/dumoos-control-panel.desktop
+admin_only() { [ "$(stat -c '%a %G' "$1")" = "750 sudo" ]; }
+while IFS='|' read -r id _ _ program _; do
+    case $id in ''|'#'*) continue ;; esac
+    check "admin only: $id" admin_only "/usr/local/lib/dumoos/admin/$id"
+    [ "$program" = - ] || check "admin only: $program" admin_only "$program"
+done < "$repo/config/control-panel/admin.list"
+
+check "firewall enabled" grep -q '^ENABLED=yes' /etc/ufw/ufw.conf
+check "firewall refuses incoming" grep -q '^DEFAULT_INPUT_POLICY="DROP"' /etc/default/ufw
+check "firewall starts at boot" systemctl is-enabled ufw
+check "AppArmor starts at boot" systemctl is-enabled apparmor
+check "automatic security updates" grep -q 'Unattended-Upgrade "1"' /etc/apt/apt.conf.d/20auto-upgrades
+check "daily Flatpak updates" test -L /etc/systemd/system/timers.target.wants/dumoos-flatpak-update.timer
+check "kernel hardening" test -f /etc/sysctl.d/90-dumoos.conf
+check "sudo rules" test -f /etc/sudoers.d/90-dumoos
+check "screen locks when idle" grep -q '^Autolock=true' /etc/xdg/kscreenlockerrc
+check "new home folders are private" grep -q '^HOME_MODE[[:space:]]*0700' /etc/login.defs
+
+# These depend on choices made when Ubuntu was installed, so they only warn.
+warn() { printf 'WARN  %s\n' "$1"; }
+if ! lsblk -rno TYPE 2>/dev/null | grep -qx crypt; then
+    warn "disk is not encrypted (choose encryption when installing)"
+fi
+if command -v mokutil >/dev/null && ! mokutil --sb-state 2>/dev/null | grep -q 'SecureBoot enabled'; then
+    warn "Secure Boot is not enabled (turn it on in the firmware settings)"
+fi
+
 while read -r app; do
     if command -v flatpak >/dev/null && flatpak info --system "$app" >/dev/null 2>&1; then
         ok "app $app"

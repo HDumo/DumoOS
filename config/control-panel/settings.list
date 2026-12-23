@@ -1,0 +1,20 @@
+# Control Panel entries: id|name|icon|command
+# Changing a system-wide setting always asks for an administrator password.
+all-settings|All Settings|preferences-system|systemsettings
+network|Network and Internet|preferences-system-network|systemsettings kcm_networkmanagement
+bluetooth|Bluetooth|preferences-system-bluetooth|systemsettings kcm_bluetooth
+display|Display|preferences-desktop-display-randr|systemsettings kcm_kscreen
+sound|Sound|preferences-desktop-sound|systemsettings kcm_pulseaudio
+power|Power|preferences-system-power-management|systemsettings kcm_powerdevilprofilesconfig
+printers|Printers|preferences-devices-printer|systemsettings kcm_printer_manager
+mouse|Mouse|preferences-desktop-mouse|systemsettings kcm_mouse
+keyboard|Keyboard|preferences-desktop-keyboard|systemsettings kcm_keyboard
+personalisation|Personalisation|preferences-desktop-theme-global|systemsettings kcm_lookandfeel
+accounts|User Accounts|preferences-system-users|systemsettings kcm_users
+default-apps|Default Apps|preferences-desktop-default-applications|systemsettings kcm_componentchooser
+date-time|Date and Time|preferences-system-time|systemsettings kcm_clock
+region|Region and Language|preferences-desktop-locale|systemsettings kcm_regionandlang
+accessibility|Accessibility|preferences-desktop-accessibility|systemsettings kcm_access
+notifications|Notifications|preferences-desktop-notification-bell|systemsettings kcm_notifications
+programs|Programs and Features|plasmadiscover|plasma-discover
+system-info|System Information|hwinfo|kinfocenter

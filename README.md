@@ -5,6 +5,13 @@ A Windows-like desktop built on Kubuntu 26.04 LTS. See [PLAN.md](PLAN.md) for th
 
 ![DumoOS desktop in the test environment](docs/images/desktop-test.png)
 
+## Before installing Kubuntu
+
+Two protections can only be chosen outside this script:
+
+- **Encrypt the disk** in the Kubuntu installer. Without it, anyone holding the PC can read your files.
+- **Turn on Secure Boot** in the PC's firmware settings.
+
 ## Install
 
 Try it in a virtual machine first. On a fresh Kubuntu 26.04 install:
@@ -47,19 +54,62 @@ Put these before the script, for example `sudo DUMO_LAYOUT=10 ./DumoOS/scripts/i
 ## What you get
 
 - Windows-style taskbar, double-click to open, and a DumoOS wallpaper
+- A Control Panel on the taskbar, with Administrative Tools for administrators
+- Right-click menus with Paste, Cut, Copy, Rename, Move to Trash and Delete
 - Win+Shift+S for a region screenshot and Ctrl+Shift+Esc for the task manager
 - `.exe` and `.msi` files open in Bottles
 - Bottles, ONLYOFFICE, Steam, Timeshift, codecs and Office-compatible fonts
 
-To change what gets installed, edit the lists in [packages/](packages/).
+To change what gets installed, edit the lists in [packages/](packages/). To change the Control
+Panel, edit the lists in [config/control-panel/](config/control-panel/).
+
+![Control Panel in the test environment](docs/images/control-panel-test.png)
+
+## Administrators and standard users
+
+An administrator is a member of the `sudo` group. Set it in **Control Panel → User Accounts**.
+Use a standard account every day and keep the administrator account for changes.
+
+| Administrative Tools | Standard user | Administrator |
+|---|---|---|
+| Task Manager | yes | yes |
+| Disk Management, Event Viewer, System Restore, Drivers, Software Sources | hidden and blocked | yes |
+| Firewall | hidden from Control Panel; changes need an admin password | yes |
+
+Changes to system-wide settings ask for an administrator password.
+
+## Security
+
+Applied on every install:
+
+- Firewall on: all incoming connections refused
+- Daily security updates for Ubuntu packages and Flatpak apps
+- Screen locks after 10 minutes and after sleep, and sign-in always needs a password
+- New passwords need at least 10 characters
+- Home folders are private to their owner
+- `sudo` asks again after 5 minutes
+- Kernel and network hardening ([config/security/](config/security/))
+
+What this costs you:
+
+- The firewall blocks KDE Connect, file sharing from this PC and Steam streaming to other devices.
+  To allow one, an administrator adds a rule in **Administrative Tools → Firewall**.
+- Running Windows programs carries risk, including Windows malware. Bottles limits what they can
+  reach, but only run programs you trust.
+
+No setup makes a PC impossible to attack. Keep backups on a drive that is not always connected.
 
 ## What has been tested
 
 Tested in Ubuntu 26.04 containers with the `kubuntu-desktop` package:
 
 - The install, a second run of it, and `check.sh`
+- Control Panel and Administrative Tools, as an administrator and as a standard user
+- The desktop right-click menus
+- The firewall turning on, password length rules, `sudo`, and private home folders
 - A new user's first Plasma session: both taskbar styles, the wallpaper and the shortcuts
 - The Bottles and ONLYOFFICE downloads
 
 Not yet tested: a real PC or virtual machine, the Cubic ISO build, the first-boot timer under
-systemd, graphics drivers, Steam, and running a Windows program in Bottles.
+systemd, graphics drivers, Steam, running a Windows program in Bottles, the screen lock, and
+automatic updates.

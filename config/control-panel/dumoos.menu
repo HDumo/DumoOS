@@ -1,0 +1,15 @@
+<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
+ "http://www.freedesktop.org/standards/menu-spec/menu-1.0.dtd">
+<Menu>
+  <Name>Applications</Name>
+  <Menu>
+    <Name>Control Panel</Name>
+    <Directory>dumoos-control-panel.directory</Directory>
+    <Include><Category>X-DumoOS-ControlPanel</Category></Include>
+    <Menu>
+      <Name>Administrative Tools</Name>
+      <Directory>dumoos-admin-tools.directory</Directory>
+      <Include><Category>X-DumoOS-AdminTools</Category></Include>
+    </Menu>
+  </Menu>
+</Menu>

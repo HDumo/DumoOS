@@ -82,6 +82,14 @@ tests/check.sh      reports whether each item installed correctly
 
 **Done when:** you can do your usual daily tasks without looking up how.
 
+## Added after the first plan
+
+- [x] Control Panel with all system settings, and admin-only Administrative Tools
+- [x] Right-click Paste, Cut, Copy, Rename and Delete
+- [x] Security first: firewall, automatic updates, screen lock, password and permission rules
+- [ ] Encrypt the disk and turn on Secure Boot when installing on the real PC (you)
+- [ ] Create a standard account for daily use (you)
+
 ## Phase 4: Windows programs and files (you, with help)
 
 - [ ] Install and test each "must have" program, and record the result in the Phase 0 table

@@ -1,0 +1,4 @@
+# Ask for the password again after 5 minutes, and run commands in their own
+# terminal so they cannot inject keystrokes into yours.
+Defaults timestamp_timeout=5
+Defaults use_pty

@@ -8,4 +8,6 @@ ConditionKernelCommandLine=!boot=casper
 
 [Service]
 Type=oneshot
+PrivateTmp=yes
+ProtectHome=yes
 ExecStart=/usr/local/lib/dumoos/first-boot.sh

@@ -25,3 +25,15 @@ kde-spectacle
 plasma-systemmonitor
 7zip
 partitionmanager
+
+# Control Panel and Administrative Tools
+kinfocenter
+ksystemlog
+plasma-firewall
+software-properties-qt
+
+# Security
+ufw
+apparmor
+unattended-upgrades
+libpam-pwquality
