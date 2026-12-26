@@ -5,6 +5,23 @@ A Windows-like desktop built on Kubuntu 26.04 LTS. See [PLAN.md](PLAN.md) for th
 
 ![DumoOS desktop in the test environment](docs/images/desktop-test.png)
 
+## Coming from Windows
+
+| Windows 11 | DumoOS |
+|---|---|
+| Centred taskbar with Start, Search and Task View | Same |
+| This PC and Recycle Bin on the desktop | Same |
+| File Explorer, Settings, Control Panel, Task Manager | Same names |
+| Notepad, Paint, Calculator, Snipping Tool, Photos | Same names |
+| Camera, Clock, Voice Recorder, Media Player, Terminal | Same names |
+| Microsoft Store | DumoOS Store |
+| Win+E, Win+D, Win+L, Win+I, Win+V, Win+arrows, Alt+Tab | Same |
+| Win+R (run), Win+S (search), Win+Shift+S, Ctrl+Shift+Esc | Same |
+| Win+Tab (Task View) | Same; needs working 3D graphics |
+
+Underneath it is Linux, so not every Windows program runs and games with some anti-cheat do not.
+USB start-up still shows the Kubuntu logo for a moment.
+
 ## Get the ISO
 
 The release workflow builds a ready-to-install ISO and attaches it to a GitHub release:

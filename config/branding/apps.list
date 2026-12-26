@@ -1,0 +1,17 @@
+# Windows-style app names: desktop file|name shown
+org.kde.dolphin|File Explorer
+systemsettings|Settings
+org.kde.discover|DumoOS Store
+org.kde.konsole|Terminal
+org.kde.kate|Notepad
+org.kde.kcalc|Calculator
+org.kde.spectacle|Snipping Tool
+org.kde.plasma-systemmonitor|Task Manager
+org.kde.gwenview|Photos
+org.kde.ark|Compressed Folders
+org.kde.kolourpaint|Paint
+org.kde.kamoso|Camera
+org.kde.kclock|Clock
+org.kde.krecorder|Voice Recorder
+org.kde.haruna|Media Player
+org.kde.elisa|Music

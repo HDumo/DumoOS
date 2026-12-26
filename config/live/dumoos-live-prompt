@@ -1,0 +1,10 @@
+#!/bin/sh
+# First screen of the DumoOS USB stick. Closing it, or choosing Try, carries on
+# to the live desktop.
+if kdialog --title "DumoOS" --icon dumoos \
+    --yes-label "Install DumoOS" --no-label "Try DumoOS" \
+    --yesno "Welcome to DumoOS.
+
+Try it without changing this computer, or install it now."; then
+    sudo /usr/bin/calamares-launch-normal
+fi

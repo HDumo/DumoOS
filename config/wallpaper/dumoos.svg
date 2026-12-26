@@ -4,8 +4,17 @@
       <stop offset="0" stop-color="#0b1f3a"/>
       <stop offset="1" stop-color="#1f6f8b"/>
     </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38c6d9"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
   </defs>
   <rect width="3840" height="2160" fill="url(#sky)"/>
   <path d="M0 1500 C 900 1200 1700 1900 2600 1550 S 3600 1300 3840 1400 V2160 H0 Z" fill="#2a8c9e" opacity="0.45"/>
   <path d="M0 1800 C 800 1500 1900 2100 2800 1800 S 3600 1650 3840 1700 V2160 H0 Z" fill="#7fd1c7" opacity="0.30"/>
+  <g transform="translate(1792 620)">
+    <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#tile)"/>
+    <path d="M76 60 H122 C167 60 200 88 200 128 C200 168 167 196 122 196 H76 Z M108 90 V166 H122 C149 166 167 151 167 128 C167 105 149 90 122 90 Z" fill="#ffffff" fill-rule="evenodd"/>
+  </g>
+  <text x="1920" y="1100" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="180" font-weight="600" fill="#ffffff">DumoOS</text>
 </svg>

@@ -32,7 +32,7 @@ override_shortcut() { # file, desktop-file section, shortcuts
     sed -i "/^\[$2\]\$/,/^\[/ s/^X-KDE-Shortcuts=.*/X-KDE-Shortcuts=$3/" "$target"
     grep -qxF "X-KDE-Shortcuts=$3" "$target" || die "could not set shortcut in $1"
 }
-for app in org.kde.spectacle.desktop org.kde.plasma-systemmonitor.desktop; do
+for app in org.kde.spectacle.desktop org.kde.plasma-systemmonitor.desktop org.kde.krunner.desktop; do
     # Start from the packaged file each time, so updates are picked up on a rerun.
     install -m 644 "/usr/share/kglobalaccel/$app" /usr/local/share/kglobalaccel/
 done
@@ -41,3 +41,12 @@ override_shortcut org.kde.spectacle.desktop 'Desktop Entry' 'Print'
 override_shortcut org.kde.spectacle.desktop 'Desktop Action RectangularRegionScreenShot' 'Meta+Shift+S,Meta+Shift+Print'
 # Ctrl+Shift+Esc opens the task manager.
 override_shortcut org.kde.plasma-systemmonitor.desktop 'Desktop Entry' 'Ctrl+Shift+Esc,Meta+Esc'
+# Win+R runs a command and Win+S searches, so screen recording gives up Win+R.
+override_shortcut org.kde.spectacle.desktop 'Desktop Action RecordRegion' 'Meta+Shift+R'
+override_shortcut org.kde.krunner.desktop 'Desktop Entry' 'Alt+Space,Alt+F2,Search,Meta+R,Meta+S'
+# Search opens in the middle of the screen, not along the top edge.
+set_key krunnerrc General FreeFloating true
+# Win+Tab opens Task View, as well as Plasma's own Win+W.
+set_key kglobalshortcutsrc kwin Overview "$(printf 'Meta+W\tMeta+Tab,Meta+W,Toggle Overview')"
+# Num Lock on at the desktop, as on Windows.
+set_key kcminputrc Keyboard NumLock 0

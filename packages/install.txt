@@ -26,6 +26,12 @@ plasma-systemmonitor
 7zip
 partitionmanager
 
+# The Windows apps people expect: Paint, Camera, Clock and Voice Recorder
+kolourpaint
+kamoso
+kclock
+krecorder
+
 # Control Panel and Administrative Tools
 kinfocenter
 ksystemlog

@@ -55,6 +55,14 @@ check "sudo rules" test -f /etc/sudoers.d/90-dumoos
 check "screen locks when idle" grep -q '^Autolock=true' /etc/xdg/kscreenlockerrc
 check "new home folders are private" grep -q '^HOME_MODE[[:space:]]*0700' /etc/login.defs
 
+check "DumoOS logo" test -f /usr/share/pixmaps/dumoos.svg
+check "system is named DumoOS" grep -q '^PRETTY_NAME="DumoOS' /usr/lib/os-release
+check "File Explorer name" grep -q '^Name=File Explorer' /usr/local/share/applications/org.kde.dolphin.desktop
+check "Settings name" grep -q '^Name=Settings' /usr/local/share/applications/systemsettings.desktop
+check "desktop icons for new users" test -f /etc/skel/Desktop/this-pc.desktop
+check "Win+R runs commands" grep -q '^X-KDE-Shortcuts=.*Meta+R' /usr/local/share/kglobalaccel/org.kde.krunner.desktop
+check "Paint name" grep -q '^Name=Paint' /usr/local/share/applications/org.kde.kolourpaint.desktop
+
 # These depend on choices made when Ubuntu was installed, so they only warn.
 warn() { printf 'WARN  %s\n' "$1"; }
 if ! lsblk -rno TYPE 2>/dev/null | grep -qx crypt; then

@@ -3,3 +3,6 @@ Autolock=true
 Timeout=10
 LockOnResume=true
 LockGrace=5
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/dumoos.svg

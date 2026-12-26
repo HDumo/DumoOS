@@ -1,4 +1,9 @@
 #!/bin/sh
 # Apply the DumoOS look to the current user. Replaces your panel layout.
 [ "$(id -u)" -ne 0 ] || { echo "run this as your own user, without sudo" >&2; exit 1; }
+desktop=$(xdg-user-dir DESKTOP)
+mkdir -p "$desktop"
+for icon in /etc/skel/Desktop/this-pc.desktop /etc/skel/Desktop/recycle-bin.desktop; do
+    [ -e "$desktop/${icon##*/}" ] || cp "$icon" "$desktop/"
+done
 exec plasma-apply-lookandfeel --apply org.dumoos.desktop --resetLayout

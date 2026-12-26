@@ -32,6 +32,24 @@ sed -i -E 's/^( +(productName|shortProductName|versionedName|bootloaderEntryName
            s/^( +shortVersionedName: +).*/\1DumoOS 26.04/' "$branding"
 grep -q 'productName: *DumoOS' "$branding" || die "installer name not set"
 
+# Installer pictures, slides and links.
+brand=/etc/calamares/branding/kubuntu
+install -m 644 "$repo/config/branding/logo.svg" "$brand/dumoos.svg"
+install -m 644 "$repo/config/live/show.qml" "$brand/show.qml"
+sed -i -E 's/^( +(productLogo|productIcon|productWelcome): +).*/\1"dumoos.svg"/;
+           s#^( +(productUrl|supportUrl): +).*#\1https://github.com/HDumo/DumoOS#' "$branding"
+grep -q 'productLogo: *"dumoos.svg"' "$branding" || die "installer logo not set"
+for entry in /usr/share/applications/kubuntu-calamares.desktop \
+             /usr/share/applications/calamares-launch-oem.desktop; do
+    [ ! -f "$entry" ] || sed -i -E 's/^Name(\[[^]]*\])?=.*/Name\1=Install DumoOS/' "$entry"
+done
+
+# The first screen of the USB stick: our own, in place of Kubuntu's.
+install -m 755 "$repo/config/live/dumoos-live-prompt" /usr/local/bin/dumoos-live-prompt
+starter=/usr/libexec/start-kubuntu-live-env
+sed -i 's/kubuntu-installer-prompt;$/\/usr\/local\/bin\/dumoos-live-prompt;/' "$starter"
+grep -q dumoos-live-prompt "$starter" || die "live welcome screen not replaced"
+
 [ ! -f /opt/cdrom.sources ] || mv /opt/cdrom.sources "$disc"
 apt_get clean
 rm -rf /var/lib/apt/lists
