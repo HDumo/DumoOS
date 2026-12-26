@@ -6,5 +6,7 @@ if kdialog --title "DumoOS" --icon dumoos \
     --yesno "Welcome to DumoOS.
 
 Try it without changing this computer, or install it now."; then
+    # The installer runs as root, which must be allowed to open windows here.
+    xhost +SI:localuser:root
     sudo /usr/bin/calamares-launch-normal
 fi
