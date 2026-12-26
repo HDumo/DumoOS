@@ -39,6 +39,10 @@ install -m 644 "$repo/config/live/show.qml" "$brand/show.qml"
 sed -i -E 's/^( +(productLogo|productIcon|productWelcome): +).*/\1"dumoos.svg"/;
            s#^( +(productUrl|supportUrl): +).*#\1https://github.com/HDumo/DumoOS#' "$branding"
 grep -q 'productLogo: *"dumoos.svg"' "$branding" || die "installer logo not set"
+# No donation or release-note buttons: they lead to Kubuntu, not DumoOS.
+welcome=/etc/calamares/modules/welcome.conf
+sed -i -E 's/^(showDonateUrl|showReleaseNotesUrl):.*/\1: false/' "$welcome"
+grep -q '^showDonateUrl: false' "$welcome" || die "could not hide the Donate button"
 for entry in /usr/share/applications/kubuntu-calamares.desktop \
              /usr/share/applications/calamares-launch-oem.desktop; do
     [ ! -f "$entry" ] || sed -i -E 's/^Name(\[[^]]*\])?=.*/Name\1=Install DumoOS/' "$entry"
