@@ -12,6 +12,14 @@ install -m 644 "$source/logo.svg" /usr/share/icons/hicolor/scalable/apps/dumoos.
 # Account picture for new users, in place of Kubuntu's gear.
 install -m 644 "$source/logo.png" /etc/skel/.face
 ln -sfn .face /etc/skel/.face.icon
+# The sign-in screen cannot read home folders, so it shows the system's
+# default picture. Replace that one too.
+face=/usr/share/sddm/faces/.face.icon
+if [ -f "$face" ]; then
+    [ -n "$(dpkg-divert --list "$face")" ] \
+        || dpkg-divert --local --rename --divert "$face.kubuntu" --add "$face"
+    install -m 644 "$source/logo.png" "$face"
+fi
 
 # Sign-in screen.
 sddm=/usr/share/sddm/themes/kubuntu

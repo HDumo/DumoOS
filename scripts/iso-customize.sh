@@ -27,6 +27,7 @@ sed -i -e 's/minLength: 8$/minLength: 10/' -e 's/- minlen=8$/- minlen=10/' "$mod
 grep -q 'minlen=10' "$modules/users.conf" || die "installer password rule not set"
 sed -i 's/ partitionmanager / /' "$modules/pkgselect_context.conf"
 ! grep -q ' partitionmanager ' "$modules/pkgselect_context.conf" || die "minimal install still removes partitionmanager"
+"$repo/scripts/installer-fixes.sh"
 branding=/etc/calamares/branding/kubuntu/branding.desc
 sed -i -E 's/^( +(productName|shortProductName|versionedName|bootloaderEntryName): +).*/\1DumoOS/;
            s/^( +shortVersionedName: +).*/\1DumoOS 26.04/' "$branding"
@@ -43,10 +44,12 @@ grep -q 'productLogo: *"dumoos.svg"' "$branding" || die "installer logo not set"
 welcome=/etc/calamares/modules/welcome.conf
 sed -i -E 's/^(showDonateUrl|showReleaseNotesUrl):.*/\1: false/' "$welcome"
 grep -q '^showDonateUrl: false' "$welcome" || die "could not hide the Donate button"
-for entry in /usr/share/applications/kubuntu-calamares.desktop \
-             /usr/share/applications/calamares-launch-oem.desktop; do
-    [ ! -f "$entry" ] || sed -i -E 's/^Name(\[[^]]*\])?=.*/Name\1=Install DumoOS/' "$entry"
-done
+# The second entry is for people who prepare PCs for others, so label it.
+rename_entry() {
+    [ ! -f "$1" ] || sed -i -E "s/^Name(\[[^]]*\])?=.*/Name\1=$2/" "$1"
+}
+rename_entry /usr/share/applications/kubuntu-calamares.desktop "Install DumoOS"
+rename_entry /usr/share/applications/calamares-launch-oem.desktop "Install DumoOS (OEM mode)"
 
 # The first screen of the USB stick: our own, in place of Kubuntu's.
 install -m 755 "$repo/config/live/dumoos-live-prompt" /usr/local/bin/dumoos-live-prompt
