@@ -13,7 +13,11 @@ Windows (Command Prompt, in that folder):
 copy /b DumoOS-26.04-amd64.iso.part00+DumoOS-26.04-amd64.iso.part01+DumoOS-26.04-amd64.iso.part02+DumoOS-26.04-amd64.iso.part03 DumoOS-26.04-amd64.iso
 ```
 
-Use only the part numbers you downloaded. Linux:
+You need **every** part listed on this release, in order. If there are more or fewer than four,
+change the command to match. An incomplete ISO does not start: VirtualBox reports that no
+bootable device was found.
+
+Linux:
 
 ```bash
 cat DumoOS-26.04-amd64.iso.part* > DumoOS-26.04-amd64.iso
