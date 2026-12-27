@@ -35,5 +35,9 @@ Write the ISO to a USB stick of 16 GB or more with [balenaEtcher](https://etcher
 [Rufus](https://rufus.ie), boot the PC from it, and choose **Try or Install DumoOS**.
 Back up your files first. In the installer, choose disk encryption.
 
+### Trying it in VirtualBox
+Choose type **Linux**, version **Ubuntu (64-bit)**. A 32-bit version will not start the ISO.
+Give it 8 GB of memory (at least 4), a 60 GB disk and **Enable EFI**.
+
 DumoOS is an unofficial remix of Kubuntu. It is not made or endorsed by Canonical or the
 Kubuntu project.
