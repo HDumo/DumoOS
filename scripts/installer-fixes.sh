@@ -12,10 +12,11 @@ sed -i 's/^allowWeakPasswordsDefault:.*/allowWeakPasswordsDefault: true/' "$user
 grep -q '^allowWeakPasswordsDefault: true' "$users" || fail "password rules are not enforced"
 grep -q '^allowWeakPasswords: false' "$users" || fail "weak passwords are allowed"
 
-# Last step. The installer gives "unmount" 10 seconds, and it must first write
-# everything still in memory. A slow disk needs longer, and a finished install
-# was then reported as failed. So write it out beforehand, with time to spare.
-printf -- '---\ndontChroot: true\ntimeout: 3600\nscript:\n    - sync\n' \
+# Last step. The installer gives "unmount" 10 seconds, and unmounting also has
+# to clear everything cached from the new system. After copying 385,000 files a
+# slow computer needs longer, and a finished install was reported as failed.
+# So save and clear the cache beforehand, in a step with time to spare.
+printf -- "---\ndontChroot: true\ntimeout: 3600\nscript:\n    - 'sync; echo 3 > /proc/sys/vm/drop_caches'\n" \
     > "$calamares/modules/shellprocess_dumoos_flush.conf"
 settings=$calamares/settings.conf
 if ! grep -q 'shellprocess@dumoos-flush' "$settings"; then
