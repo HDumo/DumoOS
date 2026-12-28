@@ -27,8 +27,9 @@ check "taskbar style $DUMO_LAYOUT" grep -q "style = \"$DUMO_LAYOUT\"" \
     "$theme/contents/layouts/org.kde.plasma.desktop-layout.js"
 check "theme is the default" grep -q '^LookAndFeelPackage=org.dumoos.desktop' /etc/xdg/kdeglobals
 check "wallpaper" test -f /usr/share/wallpapers/dumoos.svg
-[ -f /usr/share/sddm/faces/.face.icon ] \
-    && check "sign-in picture" cmp -s /etc/skel/.face /usr/share/sddm/faces/.face.icon
+for face in /usr/share/sddm/themes/kubuntu/faces/.face.icon /usr/share/sddm/faces/.face.icon; do
+    [ -f "$face" ] && check "sign-in picture $face" cmp -s /etc/skel/.face "$face"
+done
 check "Win+Shift+S shortcut" grep -q '^X-KDE-Shortcuts=Meta+Shift+S' \
     /usr/local/share/kglobalaccel/org.kde.spectacle.desktop
 check "Ctrl+Shift+Esc shortcut" grep -q '^X-KDE-Shortcuts=Ctrl+Shift+Esc' \
